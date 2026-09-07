@@ -1,6 +1,12 @@
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-    "logo": "large",
+    "logo": {
+	"type" : "file",
+	"source" : "~/.config/fastfetch/vendeta.txt",
+	"color": {
+            "1": "green"    // заменяет все цветовые плейсхолдеры ($1) в ASCII-арте
+        },
+    },
     "display": {
         "separator": "  ",
         "color": {
@@ -11,21 +17,28 @@
         }
     },
     "modules": [
-        "title",
-        "separator",
-        "os",
-        "host",
-        "kernel",
-        "uptime",
-        "packages",
-        "shell",
-        "wm",
-        "cpu",
-        "gpu",
-        "memory",
-        "disk",
-        "localip",
+        { "type": "custom", "format": "\u001b[1;32m                [ SYSTEM ]\u001b[0m" },
+        { "type": "custom", "format": "\u001b[1;32m┌───────────────────────────────────────┐\u001b[0m" },
+        { "type": "os", "key": "   OS", "output": "green" },
+        { "type": "host", "key": "   Host", "output": "green" },
+        { "type": "kernel", "key": "   Kernel", "output": "green" },
+        { "type": "uptime", "key": "   Uptime", "output": "green" },
+        { "type": "packages", "key": "   Packages", "output": "green" },
+        { "type": "shell", "key": "   Shell", "output": "green" },
+        { "type": "wm", "key": "   WM", "output": "green" },
+        { "type": "custom", "format": "\u001b[1;32m└───────────────────────────────────────┘\u001b[0m" },
+        { "type": "custom", "format": "" },
+        { "type": "custom", "format": "\u001b[1;32m               [ HARDWARE ]\u001b[0m" },
+        { "type": "custom", "format": "\u001b[1;32m┌───────────────────────────────────────┐\u001b[0m" },
+        { "type": "cpu", "key": "   CPU", "output": "green" },
+        { "type": "custom", "key": "   GPU", "format": "NVIDIA GeForce GTX 1650 Mobile [Discrete]", "output": "green"},
+        { "type": "memory", "key": "   Memory", "output": "green" },
+        { "type": "disk", "key": "   Disk", "output": "green" },
+        { "type": "localip", "key": "   Local IP", "output": "green" },
+	{ "type": "Users", "key": "   Target {?} ", "format": "{name}", "output": "green"},
+        { "type": "custom", "format": "\u001b[1;32m└───────────────────────────────────────┘\u001b[0m" },
         "break",
         "colors"
-    ]
-}
+    ],
+
+} 
